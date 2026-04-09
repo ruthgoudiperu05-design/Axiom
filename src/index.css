@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-textPrimary;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-2.5 rounded-lg font-medium tracking-wide bg-primary hover:bg-primaryHover text-white transition-all 
+    active:scale-95 shadow-[0_4px_15px_rgba(236,72,153,0.4)] hover:shadow-[0_6px_25px_rgba(236,72,153,0.6)];
+  }
+
+  .btn-secondary {
+    @apply px-6 py-2.5 rounded-lg font-medium tracking-wide bg-surfaceHighlight hover:bg-gray-800 text-textPrimary transition-all 
+    active:scale-95 border border-gray-800 hover:border-gray-700 shadow-sm hover:shadow-[0_0_15px_rgba(236,72,153,0.3)];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-surfaceHighlight border border-gray-800 rounded-lg text-textPrimary 
+    focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder:text-gray-500;
+  }
+
+  .glass-panel {
+    @apply bg-surface/60 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.5)];
+  }
+}
+
+/* Custom Scrollbar for Black & Pink Mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ec4899;
+}

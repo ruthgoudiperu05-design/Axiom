@@ -1,0 +1,42 @@
+[
+  {
+    "_id": "cert_1775575680967",
+    "studentName": "G Mary Grace",
+    "studentId": "2JH21EC013",
+    "course": "Bachelor of engineering",
+    "hash": "1c37f1748bb4fe5e5a997246d3a368ef6512070ef04ca1b446b9bb1b26f6caca",
+    "ipfsCID": "Qm_mock_ipfs_hash_txvyvc",
+    "txHash": "0x7892abc6wkjq",
+    "issuedBy": "mock_admin_id"
+  },
+  {
+    "_id": "cert_1775575911048",
+    "studentName": "G RUTH",
+    "studentId": "2JH23CS043",
+    "course": "SSLC",
+    "hash": "0d7d7b96f9d1fabd9cda3ca3873a03757123150de2c35f0834890b05c3a85474",
+    "ipfsCID": "Qm_mock_ipfs_hash_0ee54d",
+    "txHash": "0x7892abcsmyeol",
+    "issuedBy": "mock_admin_id"
+  },
+  {
+    "_id": "cert_1775577611602",
+    "studentName": "MARY",
+    "studentId": "EC013",
+    "course": "Bachelor of engineering",
+    "hash": "ed1eb09134dfaf001862b7548c18f2894686e13e2c9c84343a8a11d03f78dbd2",
+    "ipfsCID": "Qm_mock_ipfs_hash_px97r8",
+    "txHash": "0x7892abcjo5jfn",
+    "issuedBy": "mock_admin_id"
+  },
+  {
+    "_id": "cert_1775630660636",
+    "studentName": "SAM",
+    "studentId": "001",
+    "course": "SSLC",
+    "hash": "e700607433051ce8e2ad4e0f9c44a6c03fa9726dd46fbebd2d9a956f112001cb",
+    "ipfsCID": "Qm_mock_ipfs_hash_rnmlec",
+    "txHash": "0x7892abc36lh0q",
+    "issuedBy": "mock_admin_id"
+  }
+]
