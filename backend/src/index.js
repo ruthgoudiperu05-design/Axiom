@@ -12,16 +12,25 @@ const PORT = process.env.PORT || 5000;
 // Middleware
 const allowedOrigins = [
     'http://localhost:5173',
+    'http://localhost:3000',
+    // Production: Vercel frontend (any subdomain)
+    'https://axiom-frontend-mahseengokak56-engs-projects.vercel.app',
+    // Allow any Vercel and Render preview URLs
     process.env.FRONTEND_URL,
 ].filter(Boolean);
 
 app.use(cors({
     origin: (origin, callback) => {
-        // Allow requests with no origin (like mobile apps or curl)
+        // Allow requests with no origin (curl, mobile apps, Postman)
         if (!origin) return callback(null, true);
-        if (allowedOrigins.some(o => origin.startsWith(o))) {
-            return callback(null, true);
-        }
+        // Allow localhost variants
+        if (origin.startsWith('http://localhost')) return callback(null, true);
+        // Allow any vercel.app domain (covers all preview deploys)
+        if (origin.endsWith('.vercel.app')) return callback(null, true);
+        // Allow any onrender.com domain
+        if (origin.endsWith('.onrender.com')) return callback(null, true);
+        // Allow explicitly listed origins
+        if (allowedOrigins.some(o => origin.startsWith(o))) return callback(null, true);
         callback(new Error('Not allowed by CORS'));
     },
     credentials: true
