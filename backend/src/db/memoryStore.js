@@ -8,49 +8,26 @@ const crypto = require('crypto');
 
 const hashPassword = (pw) => crypto.createHash('sha256').update(pw).digest('hex');
 
+const fs = require('fs');
+const path = require('path');
+
 // --- Pre-seeded Demo Users ---
-const users = [
-  {
-    _id: 'admin_001',
-    name: 'System Admin',
-    email: 'admin@axiom.com',
-    password: hashPassword('admin123'),
-    role: 'admin'
-  },
-  {
-    _id: 'student_001',
-    name: 'G Mary Grace',
-    email: 'student@axiom.com',
-    password: hashPassword('student123'),
-    role: 'student'
-  }
-];
+let users = [];
+try {
+  const usersPath = path.join(__dirname, '../../demo_users.json');
+  users = JSON.parse(fs.readFileSync(usersPath, 'utf8'));
+} catch (e) {
+  console.log('Could not load demo_users.json:', e.message);
+}
 
 // --- Pre-seeded Demo Certificates ---
-const certificates = [
-  {
-    _id: 'cert_demo_001',
-    studentName: 'G Mary Grace',
-    studentId: 'student_001',
-    course: 'Blockchain Technology',
-    hash: 'demo_hash_abc123',
-    ipfsCID: 'Qm_demo_ipfs_hash_001',
-    txHash: '0x7892abcdemo001',
-    issuedBy: 'admin_001',
-    issuedAt: new Date('2024-01-15').toISOString()
-  },
-  {
-    _id: 'cert_demo_002',
-    studentName: 'John Doe',
-    studentId: 'student_002',
-    course: 'Web Development',
-    hash: 'demo_hash_xyz456',
-    ipfsCID: 'Qm_demo_ipfs_hash_002',
-    txHash: '0x7892abcdemo002',
-    issuedBy: 'admin_001',
-    issuedAt: new Date('2024-02-20').toISOString()
-  }
-];
+let certificates = [];
+try {
+  const certsPath = path.join(__dirname, '../../demo_certificates.json');
+  certificates = JSON.parse(fs.readFileSync(certsPath, 'utf8'));
+} catch (e) {
+  console.log('Could not load demo_certificates.json:', e.message);
+}
 
 // --- User Store Methods ---
 const UserStore = {

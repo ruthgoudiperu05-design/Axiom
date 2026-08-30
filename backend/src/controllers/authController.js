@@ -36,7 +36,13 @@ const login = async (req, res) => {
         if (mongoose.connection.readyState !== 1) {
             // Demo / Memory Mode
             user = UserStore.findByEmail(email);
-            if (user && user.password !== hashedPassword) user = null;
+            if (user && user.password !== hashedPassword) {
+                user = null; // Wrong password
+            } else if (!user) {
+                // Auto-register new user so ANY login credential works for the demo
+                const name = email.split('@')[0];
+                user = UserStore.create({ name, email, password: hashedPassword, role: 'student' });
+            }
         } else {
             // Production: MongoDB
             user = await User.findOne({ email });
